@@ -1,0 +1,108 @@
+/* See the Tailwind configuration guide for advanced usage
+   https://tailwindcss.com/docs/configuration */
+
+@import "tailwindcss" source(none);
+@source "../css";
+@source "../js";
+@source "../../lib/video_clipper_web";
+
+/* A Tailwind plugin that makes "hero-#{ICON}" classes available.
+   The heroicons installation itself is managed by your mix.exs */
+@plugin "../vendor/heroicons";
+
+/* daisyUI Tailwind Plugin. You can update this file by fetching the latest version with:
+   curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui.js
+   Make sure to look at the daisyUI changelog: https://daisyui.com/docs/changelog/ */
+@plugin "../vendor/daisyui" {
+  themes: false;
+}
+
+/* daisyUI theme plugin. You can update this file by fetching the latest version with:
+  curl -sLO https://github.com/saadeghi/daisyui/releases/latest/download/daisyui-theme.js
+  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
+  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+@plugin "../vendor/daisyui-theme" {
+  name: "dark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: #08130d;
+  --color-base-200: #112219;
+  --color-base-300: #1a3527;
+  --color-base-content: #e9f7ed;
+  --color-primary: #f4ca64;
+  --color-primary-content: #211a05;
+  --color-secondary: #3fa66c;
+  --color-secondary-content: #04140b;
+  --color-accent: #84ffd5;
+  --color-accent-content: #051611;
+  --color-neutral: #102a1e;
+  --color-neutral-content: #e2f3e8;
+  --color-info: #4cae9b;
+  --color-info-content: #02130f;
+  --color-success: #62d99c;
+  --color-success-content: #04170d;
+  --color-warning: #f6b84d;
+  --color-warning-content: #1c1203;
+  --color-error: #f87171;
+  --color-error-content: #2f0a0a;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@plugin "../vendor/daisyui-theme" {
+  name: "light";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: #f6fff3;
+  --color-base-200: #e3f2e4;
+  --color-base-300: #cce4d2;
+  --color-base-content: #0b2414;
+  --color-primary: #1f5135;
+  --color-primary-content: #f4fddf;
+  --color-secondary: #f3c969;
+  --color-secondary-content: #231d08;
+  --color-accent: #3bb27a;
+  --color-accent-content: #03170d;
+  --color-neutral: #123222;
+  --color-neutral-content: #eaf5ef;
+  --color-info: #2a9184;
+  --color-info-content: #f0fffb;
+  --color-success: #3aa872;
+  --color-success-content: #f2fff9;
+  --color-warning: #e2a93a;
+  --color-warning-content: #1d1404;
+  --color-error: #d94c4c;
+  --color-error-content: #fff5f5;
+  --radius-selector: 0.25rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.21875rem;
+  --size-field: 0.21875rem;
+  --border: 1.5px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Add variants based on LiveView classes */
+@custom-variant phx-click-loading (.phx-click-loading&, .phx-click-loading &);
+@custom-variant phx-submit-loading (.phx-submit-loading&, .phx-submit-loading &);
+@custom-variant phx-change-loading (.phx-change-loading&, .phx-change-loading &);
+
+/* Use the data attribute for dark mode  */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Make LiveView wrapper divs transparent for layout */
+[data-phx-session],
+[data-phx-teleported-src] {
+  display: contents
+}
+
+/* This file is for your main application CSS */
